@@ -1,58 +1,45 @@
 package com.yamamistaketracker;
 
+import net.runelite.api.gameval.AnimationID;
+import net.runelite.api.gameval.NpcID;
+import net.runelite.api.gameval.SpotanimID;
+
 /**
- * Confirmed Yama ids from the OSRS wiki cache dump and RuneLite gameval.
+ * Confirmed Yama ids from RuneLite gameval constants.
  * Unconfirmed mappings are omitted on purpose.
  */
 final class YamaIds
 {
-	/** Combat Yama, phases 1-3. Wiki monster id and RuneLite {@code NpcID.YAMA}. */
-	static final int YAMA = 14176;
+	static final int YAMA = NpcID.YAMA;
+	static final int VOID_FLARE = NpcID.YAMA_VOIDFLARE;
+	static final int METEOR_NPC = NpcID.YAMA_METEOR_NPC;
 
-	/** Void Flare. Wiki lists both fire and shadow flares as 14179. */
-	static final int VOID_FLARE = 14179;
+	static final int MELEE_ANIMATION = AnimationID.NPC_YAMA01_MELEE01;
+	static final int STOMP_ANIMATION = AnimationID.NPC_YAMA01_STOMP01;
+	static final int VOID_FLARE_EXPLODE_ANIMATION = AnimationID.NPC_VOIDFLARE_EXPLODE;
 
-	/** Meteor Strike npc. RuneLite {@code NpcID.YAMA_METEOR_NPC}. */
-	static final int METEOR_NPC = 14182;
+	static final int PLAYER_FIRE_IMPACT = SpotanimID.VFX_PLAYER_YAMA_MAGIC_FIRE_IMPACT01;
+	static final int PLAYER_FIRE_IMPACT_END = SpotanimID.VFX_PLAYER_YAMA_MAGIC_FIRE_IMPACT_END;
 
-	/** Yama melee swing. RuneLite {@code AnimationID.NPC_YAMA01_MELEE01}. */
-	static final int MELEE_ANIMATION = 12146;
+	static final int PLAYER_SHADOW_IMPACT = SpotanimID.VFX_PLAYER_YAMA_MAGIC_SHADOW_IMPACT01;
+	static final int PLAYER_SHADOW_IMPACT_END = SpotanimID.VFX_PLAYER_YAMA_MAGIC_SHADOW_IMPACT_END;
+	static final int PLAYER_SHADOW_IMPACT_START = SpotanimID.VFX_PLAYER_YAMA_MAGIC_SHADOW_IMPACT_START;
 
-	/** Shadow Stomp. RuneLite {@code AnimationID.NPC_YAMA01_STOMP01}. Wiki names the phase 2 shadow special Shadow Stomp. */
-	static final int STOMP_ANIMATION = 12148;
+	static final int FIRE_IMMUNITY = SpotanimID.VFX_YAMA_FIRE_IMMUNITY;
+	static final int SHADOW_IMMUNITY = SpotanimID.VFX_YAMA_SHADOW_IMMUNITY;
 
-	/** Void flare explode animation. RuneLite {@code AnimationID.NPC_VOIDFLARE_EXPLODE}. */
-	static final int VOID_FLARE_EXPLODE_ANIMATION = 12136;
+	static final int VOID_FLARE_HUMAN_IMPACT_RED = SpotanimID.VFX_VOIDFLARE_HUMAN_IMPACT_RED;
+	static final int VOID_FLARE_HUMAN_IMPACT_BLUE = SpotanimID.VFX_VOIDFLARE_HUMAN_IMPACT_BLUE;
 
-	/** Player magic fire impact. Spotanim 3247. */
-	static final int PLAYER_FIRE_IMPACT = 3247;
-	static final int PLAYER_FIRE_IMPACT_END = 3248;
+	/** Projectile.getId() returns these spotanim ids. */
+	static final int FIRE_SKULL_PROJECTILE = SpotanimID.VFX_PROJ_YAMA_FIRE_SKULL_01;
+	static final int FLAMING_ROCK_PROJECTILE = SpotanimID.VFX_YAMA_FLAMING_ROCK_PROJECTILE_01;
+	static final int METEOR_PROJECTILE_1 = SpotanimID.VFX_YAMA_METEOR_PROJECTILE_01;
+	static final int METEOR_PROJECTILE_2 = SpotanimID.VFX_YAMA_METEOR_PROJECTILE_02;
+	static final int METEOR_PROJECTILE_3 = SpotanimID.VFX_YAMA_METEOR_PROJECTILE_03;
 
-	/** Player magic shadow impact. Spotanims 3244, 3245, and later start graphic 4023. */
-	static final int PLAYER_SHADOW_IMPACT = 3244;
-	static final int PLAYER_SHADOW_IMPACT_END = 3245;
-	static final int PLAYER_SHADOW_IMPACT_START = 4023;
-
-	/** Fire immunity graphic. Spotanim 3280, {@code vfx_yama_fire_immunity}. */
-	static final int FIRE_IMMUNITY = 3280;
-
-	/** Shadow immunity graphic. Spotanim 3281, {@code vfx_yama_shadow_immunity}. */
-	static final int SHADOW_IMMUNITY = 3281;
-
-	/** Void flare human impact graphics. Red 3241, blue 3242. Colour-to-element is not confirmed. */
-	static final int VOID_FLARE_HUMAN_IMPACT_RED = 3241;
-	static final int VOID_FLARE_HUMAN_IMPACT_BLUE = 3242;
-
-	/** Fire-named projectiles. Spotanim ids, which {@code Projectile.getId()} returns. */
-	static final int FIRE_SKULL_PROJECTILE = 3250;
-	static final int FLAMING_ROCK_PROJECTILE = 3254;
-	static final int METEOR_PROJECTILE_1 = 3271;
-	static final int METEOR_PROJECTILE_2 = 3272;
-	static final int METEOR_PROJECTILE_3 = 3273;
-
-	/** Shadow-named projectiles. */
-	static final int SHADOW_SPIKE_PROJECTILE = 3257;
-	static final int SHADOW_ROOT_PROJECTILE = 3260;
+	static final int SHADOW_SPIKE_PROJECTILE = SpotanimID.VFX_YAMA_SHADOW_SPIKE_PROJECTILE_01;
+	static final int SHADOW_ROOT_PROJECTILE = SpotanimID.VFX_YAMA_SHADOW_ROOT_PROJECTILE_01;
 
 	private YamaIds()
 	{

@@ -56,4 +56,33 @@ public class MistakeChatTest
 			"Alex: The fire special hit, and the Glyph of Fire protection was not up.",
 			MistakeChat.panelLine("Alex", MistakeKind.FIRE_SPECIAL_GLYPH_MISS));
 	}
+
+	@Test
+	public void overheadLinesUseTheCharacterVoiceAfterThePunish()
+	{
+		Assert.assertEquals(
+			"I should have prayed differently. I saw flames.",
+			MistakeChat.overheadLine(MistakeKind.MAGIC_PRAYER_MISS));
+		Assert.assertEquals(
+			"I probably should have stepped on a glyph when I saw fire.",
+			MistakeChat.overheadLine(MistakeKind.FIRE_SPECIAL_GLYPH_MISS));
+		Assert.assertEquals(
+			"I probably should have stepped on a glyph when I saw shadow.",
+			MistakeChat.overheadLine(MistakeKind.SHADOW_SPECIAL_GLYPH_MISS));
+	}
+
+	@Test
+	public void overheadLinesStayAfterTheFact()
+	{
+		for (MistakeKind kind : MistakeKind.values())
+		{
+			String line = MistakeChat.overheadLine(kind).toLowerCase();
+			Assert.assertFalse(line.contains("pray magic"));
+			Assert.assertFalse(line.contains("pray missiles"));
+			Assert.assertFalse(line.contains("pray melee"));
+			Assert.assertFalse(line.contains("next attack"));
+			Assert.assertFalse(line.contains("next prayer"));
+			Assert.assertFalse(line.contains("stand here"));
+		}
+	}
 }

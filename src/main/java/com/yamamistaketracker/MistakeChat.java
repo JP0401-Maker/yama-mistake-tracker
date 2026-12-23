@@ -44,4 +44,36 @@ final class MistakeChat
 		String name = playerName == null || playerName.isEmpty() ? "Player" : playerName;
 		return name + ": " + line(kind);
 	}
+
+	/**
+	 * First-person line the character says after the punish has already happened.
+	 */
+	static String overheadLine(MistakeKind kind)
+	{
+		switch (kind)
+		{
+			case DEATH:
+				return "I died during that fight.";
+			case MAGIC_PRAYER_MISS:
+				return "I should have prayed differently. I saw flames.";
+			case RANGED_PRAYER_MISS:
+				return "I should have prayed differently. I saw the shadow attack.";
+			case MELEE_PRAYER_MISS:
+				return "I should have prayed differently. That was a melee hit.";
+			case FIRE_SPECIAL_GLYPH_MISS:
+				return "I probably should have stepped on a glyph when I saw fire.";
+			case SHADOW_SPECIAL_GLYPH_MISS:
+				return "I probably should have stepped on a glyph when I saw shadow.";
+			case FIRE_SPECIAL_HIT:
+				return "The fire special already hit me.";
+			case SHADOW_SPECIAL_HIT:
+				return "The shadow special already hit me.";
+			case SPECIAL_HIT:
+				return "The special already hit me.";
+			case VOID_FLARE_HIT:
+				return "A void flare explosion already hit me.";
+			default:
+				return "That mistake already happened.";
+		}
+	}
 }

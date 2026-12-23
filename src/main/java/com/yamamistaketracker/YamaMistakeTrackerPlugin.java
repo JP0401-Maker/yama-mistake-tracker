@@ -21,7 +21,6 @@ import net.runelite.api.HitsplatID;
 import net.runelite.api.NPC;
 import net.runelite.api.Player;
 import net.runelite.api.Prayer;
-import net.runelite.api.Projectile;
 import net.runelite.api.WorldView;
 import net.runelite.api.events.ActorDeath;
 import net.runelite.api.events.AnimationChanged;
@@ -148,7 +147,6 @@ public class YamaMistakeTrackerPlugin extends Plugin
 		currentPrayers.clear();
 		snapshotPlayers();
 		observeYamaAnimation();
-		observeProjectiles();
 	}
 
 	@Subscribe
@@ -334,14 +332,6 @@ public class YamaMistakeTrackerPlugin extends Plugin
 		}
 	}
 
-	private void observeProjectiles()
-	{
-		for (Projectile projectile : client.getProjectiles())
-		{
-			noteProjectile(projectile.getId());
-		}
-	}
-
 	private void observePlayerGraphics(Player player)
 	{
 		if (player.getName() == null)
@@ -438,7 +428,7 @@ public class YamaMistakeTrackerPlugin extends Plugin
 
 		if (config.overheadText())
 		{
-			player.setOverheadText(MistakeChat.line(kind.get()));
+			player.setOverheadText(MistakeChat.overheadLine(kind.get()));
 			player.setOverheadCycle(150);
 		}
 	}

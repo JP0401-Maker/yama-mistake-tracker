@@ -22,11 +22,11 @@ public interface YamaMistakeTrackerConfig extends Config
 	@ConfigItem(
 		keyName = "overheadText",
 		name = "Overhead text",
-		description = "Show past-tense overhead text after a mistake has already been punished"
+		description = "Make the character say a first-person line after a mistake has already been punished"
 	)
 	default boolean overheadText()
 	{
-		return false;
+		return true;
 	}
 
 	@ConfigItem(
